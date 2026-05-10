@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>WebSocket Test</h2>
+
+    <input id="msg" type="text" />                                  
+    <button onclick="sendMessage()">Send</button>
+
+    <ul id="messages"></ul>
+
+    <script>
+      const socket = new WebSocket("ws://localhost:8080");        //this code will execute when the page loads, it creates a new WebSocket connection to the server at ws://localhost:8080
+      socket.onopen = () => {                                     // this code will execute when the WebSocket connection is successfully established. It adds a message to the list indicating that the connection to the server has been established.
+        addMessage("Connected to server");
+      };
+
+      socket.onmessage = (event) => {                            // this code will execute whenever a message is received from the server. It takes the data from the event and adds it to the list of messages.
+        addMessage(event.data);
+      };
+
+      function sendMessage() {                                   // this function is called when the "Send" button is clicked. It retrieves the value from the input field, sends it to the server via the WebSocket connection
+        const input = document.getElementById("msg");            // adds a message to the list indicating that the message was sent, and then clears the input field.
+        socket.send(input.value);
+        addMessage("You: " + input.value);
+        input.value = "";
+      }
+
+      function addMessage(text) {                                // this function takes a string as an argument, creates a new list item element, sets its text content to the provided string, and appends it to the list of messages in the HTML document.
+        const li = document.createElement("li");
+        li.textContent = text;
+        document.getElementById("messages").appendChild(li);
+      }
+    </script>
+  </body>
+</html>
